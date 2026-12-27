@@ -1,5 +1,31 @@
 mock_provider "aws" {}
 
+override_resource {
+  target = aws_iam_role.worker
+  values = { arn = "arn:aws:iam::123456789012:role/aws-job-recovery-lab-worker" }
+}
+
+override_resource {
+  target = aws_lambda_function.worker
+  values = { arn = "arn:aws:lambda:eu-central-1:123456789012:function:aws-job-recovery-lab-worker" }
+}
+
+override_resource {
+  target = aws_sqs_queue.jobs
+  values = {
+    arn = "arn:aws:sqs:eu-central-1:123456789012:aws-job-recovery-lab-jobs"
+    url = "https://sqs.eu-central-1.amazonaws.com/123456789012/aws-job-recovery-lab-jobs"
+  }
+}
+
+override_resource {
+  target = aws_sqs_queue.dlq
+  values = {
+    arn = "arn:aws:sqs:eu-central-1:123456789012:aws-job-recovery-lab-dlq"
+    url = "https://sqs.eu-central-1.amazonaws.com/123456789012/aws-job-recovery-lab-dlq"
+  }
+}
+
 run "recovery_stack" {
   command = apply
 
