@@ -39,7 +39,7 @@ flowchart TD
 
 ## Run the AWS walkthrough
 
-Use Python 3.12, Terraform 1.11 or newer, and AWS CLI v2. Authenticate to your AWS account and check the profile with `aws sts get-caller-identity`. Terraform defaults to Frankfurt (`eu-central-1`). Use a dedicated demo stack because redrive replays messages from its entire dead-letter queue.
+Use Python, Terraform 1.11 or newer, and AWS CLI v2. Authenticate to your AWS account and check the profile with `aws sts get-caller-identity`. Terraform defaults to Frankfurt (`eu-central-1`). Use a dedicated demo stack because redrive replays messages from its entire dead-letter queue.
 
 **1. Deploy and trigger the failure**
 
